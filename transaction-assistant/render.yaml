@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: dastyar-moamelat
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: transaction-assistant-data
+      mountPath: /app/runtime
+      sizeGB: 1
+    envVars:
+      - key: APP_USERNAME
+        value: admin
+      - key: APP_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: DATA_DIR
+        value: /app/runtime

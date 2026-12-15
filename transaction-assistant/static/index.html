@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8">
+  <title>دستیار هوشمند معاملات</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen hidden">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark large">⚖</div>
+      <h1>دستیار هوشمند معاملات</h1>
+      <p>برای ورود به سامانه، اطلاعات حساب خود را وارد کنید.</p>
+      <label>نام کاربری<input id="username" autocomplete="username" value="admin" required></label>
+      <label>رمز عبور<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary-btn full" type="submit">ورود به سامانه</button>
+      <div id="loginError" class="error-text"></div>
+    </form>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-mark">⚖</div>
+          <div><strong>دستیار معاملات</strong><small>پتروشیمی خلیج فارس</small></div>
+        </div>
+        <button id="newChatBtn" class="new-chat-btn"><span>＋</span> گفت‌وگوی جدید</button>
+      </div>
+      <div class="history-heading"><span>تاریخچه جست‌وجوها</span><span id="historyCount" class="count-pill">۰</span></div>
+      <div id="conversationList" class="conversation-list"></div>
+      <div class="sidebar-bottom">
+        <div class="document-chip"><span class="pdf-icon">PDF</span><div><b>آیین‌نامه معاملات</b><small>فروردین ۱۴۰۰ · ۴۱ صفحه</small></div><a href="/document" target="_blank" title="مشاهده PDF">↗</a></div>
+        <button id="logoutBtn" class="logout-btn">خروج از حساب <span>↪</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="منو">☰</button>
+        <div class="topbar-title">دستیار هوشمند معاملات <span class="online-dot"></span></div>
+        <div class="topbar-actions"><a href="/document" target="_blank" class="document-link">مشاهده آیین‌نامه <span>↗</span></a></div>
+      </header>
+
+      <section id="welcome" class="welcome-view">
+        <div class="welcome-symbol">⚖</div>
+        <h1>چه چیزی درباره آیین‌نامه معاملات می‌خواهید بدانید؟</h1>
+        <p>سؤال خود را بنویسید؛ پاسخ بر اساس متن آیین‌نامه جست‌وجو می‌شود و مستندات آن نمایش داده خواهد شد.</p>
+        <div class="threshold-panel">
+          <div class="threshold-title">نصاب معاملات ثبت‌شده برای ماده ۳</div>
+          <div class="threshold-grid">
+            <div><small>جزئی</small><b>تا ۴ میلیارد ریال</b></div>
+            <div><small>متوسط</small><b>بیش از ۴ تا ۲۰ میلیارد ریال</b></div>
+            <div><small>عمده</small><b>بیش از ۲۰ میلیارد ریال</b></div>
+          </div>
+          <div class="threshold-foot">ارقام طبق اعلام مدیر سامانه؛ در PDF اصلی محل ارقام ماده ۳ خالی است.</div>
+        </div>
+        <div class="suggestions">
+          <button class="suggestion" data-question="روش انجام معاملات متوسط برای خرید چیست؟"><span>🧾</span><b>معاملات متوسط</b><small>روش خرید و مدارک لازم</small></button>
+          <button class="suggestion" data-question="ترک تشریفات مناقصه در چه شرایطی امکان‌پذیر است؟"><span>📋</span><b>ترک تشریفات مناقصه</b><small>شرایط و مراجع تصویب</small></button>
+          <button class="suggestion" data-question="اعضای کمیسیون معاملات چه کسانی هستند و چه وظایفی دارند؟"><span>👥</span><b>کمیسیون معاملات</b><small>اعضا، اختیارات و تصمیمات</small></button>
+          <button class="suggestion" data-question="تضامین قرارداد شامل چه مواردی است؟"><span>🛡</span><b>تضامین قرارداد</b><small>انواع و شرایط ضمانت</small></button>
+        </div>
+      </section>
+
+      <section id="chatView" class="chat-view hidden">
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <div class="composer-wrap">
+        <div class="notice-line"><span class="notice-dot"></span> پاسخ‌ها بر اساس PDF و تکمیل‌های مشخص‌شده مدیر سامانه تهیه می‌شوند.</div>
+        <form id="askForm" class="composer">
+          <textarea id="questionInput" rows="1" placeholder="سؤالتان را درباره آیین‌نامه معاملات بپرسید..." aria-label="سؤال شما"></textarea>
+          <button id="sendBtn" type="submit" aria-label="ارسال سؤال"><span>↑</span></button>
+        </form>
+        <div class="composer-foot">دستیار ممکن است در برداشت از متن خطا کند؛ پیش از اقدام اداری، مستند اصلی را بررسی کنید.</div>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
